@@ -19,7 +19,7 @@ O Mathools nasceu da rotina do atendimento interno da Itapoá Saneamento: relat�
 ## ⚙️ Funcionalidades
 
 **Dados e operação de campo**
-- **Extração de relatórios do Waterfy** — busca os relatórios direto do sistema comercial (via GWT-RPC), sem precisar exportar manualmente, e gera CSV/Excel e gráficos
+- **Extração de relatórios do Waterfy** — busca os relatórios direto do sistema comercial, sem precisar exportar manualmente, e gera CSV/Excel e gráficos
 - **Processamento de CSV** — trata e analisa os relatórios exportados
 - **Finalizar OS** — finalização de ordens de serviço direto pelo app, sem passar pelo sistema web
 - **Logística e rotas** — geocodificação de endereços das OS e organização de rotas de campo
@@ -33,12 +33,23 @@ O Mathools nasceu da rotina do atendimento interno da Itapoá Saneamento: relat�
 - **Registro de auditoria** das ações feitas no sistema
 - **Atualização automática** — o app verifica novas versões neste repositório e se atualiza sozinho
 
+## 🔌 Integração com o Waterfy
+
+O Waterfy, sistema comercial usado pela empresa, não tem API pública. Todas as funções que dependem dele seguem o mesmo caminho:
+
+1. As requisições foram mapeadas a partir do próprio site (capturando as chamadas cURL no navegador)
+2. O app pede o usuário e a senha do Waterfy de quem está operando
+3. Faz o login e guarda o token de sessão gerado
+4. Usa esse token para consultar e enviar dados via `requests`, reproduzindo as chamadas do site
+
+Assim, cada ação fica registrada no nome do próprio usuário no Waterfy, com as mesmas permissões que ele já tem lá.
+
 ## 🛠️ Tecnologias
 
 | | |
 |---|---|
 | Interface | Python + [Flet](https://flet.dev) |
-| Integrações | Waterfy (GWT-RPC), Outlook (COM), WhatsApp, SMS |
+| Integrações | Waterfy (requests com token de sessão), Outlook (COM), WhatsApp, SMS |
 | Empacotamento | PyInstaller + Inno Setup |
 | Distribuição | GitHub Releases + atualizador próprio |
 
