@@ -6,15 +6,15 @@
 
 <p align="center">
   Aplicativo desktop de automação para a rotina operacional da Itapoá Saneamento.
-  <br>
-  <a href="https://github.com/MatheyPY/Mathools/releases/latest"><b>⬇️ Baixar a última versão</b></a>
 </p>
 
 ---
 
+> **Projeto descontinuado.** Foi desenvolvido para uso interno da Itapoá Saneamento e deixou de ser mantido em novembro de 2026, com o fim do meu contrato na empresa.
+
 ## 🎯 Sobre
 
-O Mathools nasceu da rotina do atendimento interno da Itapoá Saneamento: relatórios extraídos à mão do sistema comercial, avisos enviados um a um para clientes e ordens de serviço finalizadas manualmente. Criei o app por iniciativa própria para automatizar essas tarefas e ele passou a ser usado pela equipe no dia a dia.
+O Mathools nasceu da rotina do atendimento interno da Itapoá Saneamento: relatórios extraídos à mão do sistema comercial, avisos enviados um a um para clientes e ordens de serviço finalizadas manualmente. Criei o app por iniciativa própria para automatizar essas tarefas, e ele foi usado pela equipe no dia a dia até a descontinuação.
 
 ## ⚙️ Funcionalidades
 
@@ -31,18 +31,18 @@ O Mathools nasceu da rotina do atendimento interno da Itapoá Saneamento: relat�
 **Administração**
 - **Login com perfis de acesso** — cada usuário só vê os módulos liberados para ele
 - **Registro de auditoria** das ações feitas no sistema
-- **Atualização automática** — o app verifica novas versões neste repositório e se atualiza sozinho
+- **Atualização automática** — o app verificava novas versões neste repositório e se atualizava sozinho
 
 ## 🔌 Integração com o Waterfy
 
-O Waterfy, sistema comercial usado pela empresa, não tem API pública. Todas as funções que dependem dele seguem o mesmo caminho:
+O Waterfy, sistema comercial usado pela empresa, não tem API pública. Todas as funções que dependiam dele seguiam o mesmo caminho:
 
 1. As requisições foram mapeadas a partir do próprio site (capturando as chamadas cURL no navegador)
-2. O app pede o usuário e a senha do Waterfy de quem está operando
-3. Faz o login e guarda o token de sessão gerado
-4. Usa esse token para consultar e enviar dados via `requests`, reproduzindo as chamadas do site
+2. O app pedia o usuário e a senha do Waterfy de quem está operando
+3. Fazia o login e guardava o token de sessão gerado
+4. Usava esse token para consultar e enviar dados via `requests`, reproduzindo as chamadas do site
 
-Assim, cada ação fica registrada no nome do próprio usuário no Waterfy, com as mesmas permissões que ele já tem lá.
+Assim, cada ação ficava registrada no nome do próprio usuário no Waterfy, com as mesmas permissões que ele já tinha lá.
 
 ## 🛠️ Tecnologias
 
@@ -53,21 +53,13 @@ Assim, cada ação fica registrada no nome do próprio usuário no Waterfy, com 
 | Empacotamento | PyInstaller + Inno Setup |
 | Distribuição | GitHub Releases + atualizador próprio |
 
-## 📦 Instalação
+## 🔄 Distribuição e atualizações
 
-1. Baixe o `MathoolsSetup.exe` na [última release](https://github.com/MatheyPY/Mathools/releases/latest)
-2. Execute o instalador
-3. Faça login com o usuário fornecido pelo administrador
+Este repositório foi o canal de distribuição do Mathools. O código-fonte é privado.
 
-Requer Windows e Microsoft Outlook instalado para o módulo de e-mails.
-
-## 🔄 Como funcionam as atualizações
-
-Este repositório é o canal de distribuição do Mathools. O código-fonte é mantido em privado.
-
-- Cada versão é publicada como uma **release** com o instalador
-- O arquivo [`version.json`](version.json) indica a versão mais recente
-- Ao abrir, o app consulta esse arquivo e, se houver versão nova, oferece baixar e instalar
+- Cada versão era publicada como uma **release** com o instalador (`MathoolsSetup.exe`), num total de 95 versões
+- O arquivo [`version.json`](version.json) indicava a versão mais recente
+- Ao abrir, o app consultava esse arquivo e, se houvesse versão nova, oferecia baixar e instalar
 
 ## 👤 Autor
 
